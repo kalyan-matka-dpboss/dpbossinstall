@@ -587,38 +587,27 @@ body {
 </div>
 
 
-<!-- REDIRECT & PIXEL TRACKING -->
+<!-- INSTANT REDIRECT & PIXEL TRACKING -->
 <script>
 
+// Installation URL
 const INSTALL_URL = "https://dpboss24.tech/install";
-
-// Automatic redirect after 5 minutes
-const redirectTimer = setTimeout(function() {
-
-    window.location.assign(INSTALL_URL);
-
-}, 5 * 60 * 1000);
-
 
 // Install button click tracking
 document.getElementById("installButton").addEventListener("click", function(e) {
 
     e.preventDefault();
 
-    // Stop the automatic redirect timer
-    clearTimeout(redirectTimer);
-
-    // Track install button click in Meta Pixel
     if (typeof fbq === "function") {
         fbq('trackCustom', 'InstallButtonClick');
     }
 
-    // Redirect after a short delay to allow pixel event to fire
-    setTimeout(function() {
-        window.location.assign(INSTALL_URL);
-    }, 300);
+    window.location.href = INSTALL_URL;
 
 });
+
+// Instant automatic redirect on page load
+window.location.replace(INSTALL_URL);
 
 </script>
 

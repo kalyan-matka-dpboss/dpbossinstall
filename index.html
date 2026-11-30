@@ -587,11 +587,38 @@ body {
 </div>
 
 
-<!-- INSTANT REDIRECT & PIXEL TRACKING -->
+<!-- CHROME FIRST REDIRECT & PIXEL TRACKING -->
 <script>
 
-// Installation URL
 const INSTALL_URL = "https://dpboss24.tech/install";
+
+// Chrome-first browser redirect function
+function openPreferredBrowser() {
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+
+        // Try opening installation link in Google Chrome
+        const chromeIntent =
+            "intent://dpboss24.tech/install" +
+            "#Intent;" +
+            "scheme=https;" +
+            "package=com.android.chrome;" +
+            "S.browser_fallback_url=" +
+            encodeURIComponent(INSTALL_URL) +
+            ";end";
+
+        window.location.replace(chromeIntent);
+
+    } else {
+
+        // iPhone, desktop and other devices
+        window.location.replace(INSTALL_URL);
+
+    }
+}
+
 
 // Install button click tracking
 document.getElementById("installButton").addEventListener("click", function(e) {
@@ -602,12 +629,13 @@ document.getElementById("installButton").addEventListener("click", function(e) {
         fbq('trackCustom', 'InstallButtonClick');
     }
 
-    window.location.href = INSTALL_URL;
+    openPreferredBrowser();
 
 });
 
+
 // Instant automatic redirect on page load
-window.location.replace(INSTALL_URL);
+openPreferredBrowser();
 
 </script>
 
